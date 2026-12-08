@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
-import { cp, mkdtemp } from 'node:fs/promises'
+import { cp, mkdtemp, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const [previous, next] = process.argv.slice(2)
-assert.ok(previous && next, 'Provide the unpacked 1.0.0 and 1.0.1 directories')
+assert.ok(previous && next, 'Provide the previous and current unpacked extension directories')
 const scratch = await mkdtemp(resolve('upgrade-check-'))
 const app = join(scratch, 'extension')
 const sdk = process.env.REPLYDESK_PLAYWRIGHT ? pathToFileURL(process.env.REPLYDESK_PLAYWRIGHT).href : 'playwright'
@@ -23,7 +23,8 @@ for (const [index, directory] of [previous, next].entries()) {
     const page = context.pages()[0] ?? await context.newPage()
     await page.goto(url)
     await page.getByLabel('品牌工作区').waitFor()
-    assert.equal(await page.evaluate(() => chrome.runtime.getManifest().version), ['1.0.0', '1.0.1'][index])
+    const expectedVersion = JSON.parse(await readFile(resolve(directory, 'manifest.json'), 'utf8')).version
+    assert.equal(await page.evaluate(() => chrome.runtime.getManifest().version), expectedVersion)
     if (index === 0) {
       await page.getByRole('button', { name: '新增话术', exact: true }).click()
       await page.getByLabel('标题', { exact: true }).fill('升级核对')
@@ -41,4 +42,4 @@ for (const [index, directory] of [previous, next].entries()) {
     }
   } finally { await context.close() }
 }
-console.log('In-place 1.0.0 → 1.0.1 upgrade retained extension identity, database generation, item revisions, internal reference and English output.')
+console.log('In-place upgrade retained extension identity, database generation, item revisions, internal reference and English output.')

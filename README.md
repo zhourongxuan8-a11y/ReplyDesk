@@ -4,11 +4,11 @@
 
 [下载安装包](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/latest) · [图解操作手册](docs/user-guide.md) · [下载社媒宣传图](docs/share.md)
 
-![ReplyDesk Chrome 话术库。输入中文「物流进度」，即可找到事先保存的英文回复。](docs/images/readme-cover.png)
+![ReplyDesk v1.0.2 实拍。左侧是按品牌整理的首页，右侧是用中文搜索英文回复。](docs/images/showcase-v1.0.2.png)
 
 ## 第一次用
 
-1. 从 [v1.0.1 发布页](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/tag/v1.0.1) 下载 `ReplyDesk-v1.0.1-Chrome.zip` 并解压。
+1. 从 [最新发布页](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/latest) 下载 Chrome 安装包并解压。
 2. 在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」。
 3. 选择包含 `manifest.json` 的目录，点击工具栏中的 ReplyDesk 图标打开侧栏。
 4. 首页点「新增话术」，保存一条带中文参考的英文回复。用中文搜到它，再点「复制」。[跟着第一条话术图解做](docs/user-guide.md#first-reply)
@@ -23,16 +23,17 @@
 | 在聊天框用键盘快速调用 | [设置快捷键和文本指令](docs/user-guide.md#shortcuts) |
 | 搬入 Excel，批量更新或换一台电脑 | [按表导入、批量管理与 JSON 备份](docs/user-guide.md#data) |
 
-[功能总览图](docs/images/overview.png) · [重点功能展示图](docs/images/highlights.png) · [快捷指令操作图](docs/images/quick-guide.png)
+[快捷指令操作图](docs/images/quick-guide.png)
 
 Amazon 后台可用侧栏复制后粘贴。Instagram Web、WhatsApp Web、Gmail 和 TikTok Web 可在 Chrome 授权且编辑器被识别时插入。四站网页写入已在 Windows 的模拟页面验证，真实登录界面、macOS 和 Chrome 116 实机仍待验收。
 
-## 分享给同行
+## 外观与网页效果
 
-<a href="docs/images/social-amazon.png"><img src="docs/images/social-amazon.png" alt="Amazon 运营宣传图，买家催物流时用中文找英文回复" width="300"></a>
-<a href="docs/images/social-bd.png"><img src="docs/images/social-bd.png" alt="跨境 BD 宣传图，寄样后跟进时填姓名和产品生成正文" width="300"></a>
+侧栏、话术卡片和命令面板采用新版毛玻璃外观。可在「设置 → 主题」切换亮色、深色或跟随系统，也可关闭玻璃效果。
 
-[查看原图与朋友圈、社媒配文](docs/share.md)
+![新版外观实拍。左侧是 320 px 深色侧栏，右侧在模拟对话中填写和预览寄样模板。](docs/images/appearance-v1.0.2.png)
+
+[查看朋友圈与社媒宣传图和配文](docs/share.md)
 
 ## 构建
 

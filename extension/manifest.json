@@ -3,7 +3,7 @@
   "name": "ReplyDesk",
   "short_name": "ReplyDesk",
   "description": "A local reply library for Instagram, WhatsApp, Gmail and TikTok.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "scripting", "storage"],
   "host_permissions": [
