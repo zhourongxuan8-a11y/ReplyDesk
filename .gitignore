@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/browser-check-*/
+/recovery-check-*/
+/upgrade-check-*/
+/probe-*/
+*.zip
+*.log
+.env*
