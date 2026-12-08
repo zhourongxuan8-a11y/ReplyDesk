@@ -76,7 +76,13 @@ function connect() {
     const control = document.createElement('button')
     control.type = 'button'
     control.textContent = label
-    control.style.cssText = 'font:600 13px system-ui;padding:10px 13px;border:1px solid #ced9ef;border-radius:12px;color:#14243a;background:#f9fbff;cursor:pointer;box-shadow:0 8px 22px #1b305138;max-width:285px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches
+    control.style.cssText = [
+      'font:600 13px system-ui', 'padding:10px 13px', 'border-radius:16px',
+      dark ? 'border:1px solid #46556f;color:#e8effc;background:#202c40' : 'border:1px solid #ced9ec;color:#334455;background:#f9fbff',
+      'cursor:pointer', 'box-shadow:inset 1px 1px #ffffff18, 5px 12px 32px #253b663d',
+      'max-width:min(285px,calc(100vw - 16px))', 'overflow:hidden', 'text-overflow:ellipsis', 'white-space:nowrap',
+    ].join(';')
     control.addEventListener('pointerdown', event => event.preventDefault())
     return control
   }
@@ -137,7 +143,7 @@ function connect() {
     closePanel(false)
     hideCandidate()
     const { el, shadow } = shell('panel')
-    el.style.setProperty('background', 'rgba(15,29,57,.24)', 'important')
+    el.style.setProperty('background', 'rgba(29,45,76,.24)', 'important')
     el.style.setProperty('display', 'grid', 'important')
     el.style.setProperty('place-items', 'center', 'important')
     const frame = document.createElement('iframe')
@@ -146,7 +152,10 @@ function connect() {
     frame.src = url
     frame.title = 'ReplyDesk'
     frame.allow = 'clipboard-write ' + origin
-    frame.style.cssText = 'display:block;border:0;width:min(720px,calc(100vw - 32px));height:min(660px,calc(100vh - 48px));border-radius:20px;box-shadow:0 24px 82px #13214650;background:#f2f6ff;'
+    frame.style.cssText = [
+      'display:block', 'border:0', 'width:min(720px,calc(100vw - 32px))', 'height:min(660px,calc(100vh - 48px))',
+      'border-radius:27px', 'outline:1px solid #ffffff55', 'box-shadow:9px 24px 78px #17254e55', 'background:transparent',
+    ].join(';')
     frame.addEventListener('load', event => {
       if (!event.isTrusted || panel?.nonce !== nonce) return
       frame.contentWindow?.postMessage({ kind: 'replydeskActivate', nonce }, origin)

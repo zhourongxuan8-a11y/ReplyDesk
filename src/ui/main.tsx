@@ -261,7 +261,6 @@ function Desktop({ library, site, refresh, invocation }: { library: Library; sit
     {!palette && values.length > shownRows && <button onClick={() => setShownRows(shownRows + 80)}>{t('显示更多', 'Show more')} · {shownRows}/{values.length}</button>}
   </>
   const noReplies = <div className="empty">
-    <div className="empty-icon" aria-hidden="true">···</div>
     <h3>{view.query ? t('没有匹配的话术', 'No matching replies') : t('这里还没有话术', 'No replies here yet')}</h3>
     <p>{view.query ? t('试试其它关键词，或切换为所有工作区。', 'Try a different phrase or search all workspaces.') : t('新增一条常用回复，或把旧表导入这里。', 'Add a reply or import your existing spreadsheet.')}</p>
     {!palette && <div className="inline actions">{view.query ? <button onClick={() => updateView({ across: true })}>{t('所有工作区', 'All workspaces')}</button>

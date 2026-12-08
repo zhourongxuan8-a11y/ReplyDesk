@@ -384,6 +384,19 @@ try {
   assert.equal(await extensionPage.locator('html').getAttribute('lang'), 'en')
   await extensionPage.getByLabel('Theme', { exact: true }).selectOption('dark')
   await extensionPage.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
+  const glassToggle = extensionPage.getByRole('checkbox', { name: 'Glass effect' })
+  await glassToggle.click()
+  await extensionPage.waitForFunction(() => document.documentElement.dataset.glass === 'false')
+  for (const selector of ['.topbar', '.settings-group']) {
+    const background = await extensionPage.locator(selector).first().evaluate(element => {
+      const style = getComputedStyle(element)
+      return { blur: style.backdropFilter, color: style.backgroundColor }
+    })
+    assert.equal(background.blur, 'none')
+    assert.match(background.color, /^rgb\(/, 'the dark surface should be opaque with glass disabled')
+  }
+  await glassToggle.click()
+  await extensionPage.waitForFunction(() => document.documentElement.dataset.glass === 'true')
   await extensionPage.getByRole('button', { name: 'Home', exact: true }).click()
   await extensionPage.screenshot({ path: join(scratch, 'sidepanel-dark-320.png') })
   scenarios.push('T10 320 px layout without horizontal overflow, English UI and dark theme')
