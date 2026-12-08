@@ -1,27 +1,38 @@
-# ReplyDesk v1.0.1
+# ReplyDesk
 
-Chrome MV3 本地话术库。原生侧栏负责整理和搜索，网页命令面板和输入框指令负责调用。业务数据保存在各 Chrome 配置的 IndexedDB 中。
+给跨境电商运营和商务人员的本地 Chrome 话术库。回复买家物流问题时，用中文找到英文正文，再复制到后台。跟进达人寄样时，填好姓名和产品，核对预览后插入或复制。
 
-[下载安装包](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/latest) · [中文操作说明书](docs/user-guide.md) · [快捷指令操作图](docs/images/quick-guide.png)
+[下载安装包](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/latest) · [图解操作手册](docs/user-guide.md) · [下载社媒宣传图](docs/share.md)
 
-![ReplyDesk 功能展示，品牌工作区、双语搜索和 Excel 导入](docs/images/overview.png)
+![ReplyDesk Chrome 话术库。输入中文「物流进度」，即可找到事先保存的英文回复。](docs/images/readme-cover.png)
 
-## 安装
+## 第一次用
 
 1. 从 [v1.0.1 发布页](https://github.com/zhourongxuan8-a11y/ReplyDesk/releases/tag/v1.0.1) 下载 `ReplyDesk-v1.0.1-Chrome.zip` 并解压。
 2. 在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」。
 3. 选择包含 `manifest.json` 的目录，点击工具栏中的 ReplyDesk 图标打开侧栏。
+4. 首页点「新增话术」，保存一条带中文参考的英文回复。用中文搜到它，再点「复制」。[跟着第一条话术图解做](docs/user-guide.md#first-reply)
 
-## 重点功能
+## 按你的工作找入口
 
-- **品牌话术库**　按品牌和文件夹整理，通过中文参考、英文正文、标签或快捷指令查找。支持收藏、置顶、最近使用和拼写容错。
-- **动态模板**　支持英、西、中三个语言版本、变量、条件分支和可复用模块。首页提供首次联系达人、询问报价、寄样后跟进、外贸询盘四种可编辑模板。
-- **网页调用**　侧栏和命令面板支持复制、插入和替换选区。在获得 Chrome 授权的 Instagram Web、WhatsApp Web、Gmail 和 TikTok Web 上可尝试直接写入。消息由你在原网页发送。
-- **导入与备份**　支持 Excel、CSV 和文本导入。Excel 的每张工作表可单独匹配列。完整迁移用 JSON，日常交换可用 Excel 或 CSV。
+| 我想做什么 | 从哪里开始 |
+| --- | --- |
+| 回复买家物流、售后或询盘 | [存一条话术，用中文搜英文正文](docs/user-guide.md#first-reply) |
+| 管理多个品牌、分类和常用回复 | [按品牌整理、收藏与置顶](docs/user-guide.md#organize) |
+| 跟进寄样、询问报价、替换姓名和产品 | [使用动态模板，试填后预览](docs/user-guide.md#templates) |
+| 在聊天框用键盘快速调用 | [设置快捷键和文本指令](docs/user-guide.md#shortcuts) |
+| 搬入 Excel，批量更新或换一台电脑 | [按表导入、批量管理与 JSON 备份](docs/user-guide.md#data) |
 
-![重点功能，中文搜索结果和动态模板实时预览](docs/images/highlights.png)
+[功能总览图](docs/images/overview.png) · [重点功能展示图](docs/images/highlights.png) · [快捷指令操作图](docs/images/quick-guide.png)
 
-四站写入已在 Windows 浏览器的模拟页面验证。四站真实登录界面、macOS 和 Chrome 116 实机仍待验收。
+Amazon 后台可用侧栏复制后粘贴。Instagram Web、WhatsApp Web、Gmail 和 TikTok Web 可在 Chrome 授权且编辑器被识别时插入。四站网页写入已在 Windows 的模拟页面验证，真实登录界面、macOS 和 Chrome 116 实机仍待验收。
+
+## 分享给同行
+
+<a href="docs/images/social-amazon.png"><img src="docs/images/social-amazon.png" alt="Amazon 运营宣传图，买家催物流时用中文找英文回复" width="300"></a>
+<a href="docs/images/social-bd.png"><img src="docs/images/social-bd.png" alt="跨境 BD 宣传图，寄样后跟进时填姓名和产品生成正文" width="300"></a>
+
+[查看原图与朋友圈、社媒配文](docs/share.md)
 
 ## 构建
 
